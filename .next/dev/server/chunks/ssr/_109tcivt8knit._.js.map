@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 3, "column": 0}, "map": {"version":3,"sources":["file:///workspaces/Suseongbusinfo/app/layout.tsx"],"sourcesContent":["import \"./globals.css\";\nexport default function RootLayout({ children }: { children: React.ReactNode }) { return <html lang=\"ko\"><body>{children}</body></html>; }\n"],"names":["RootLayout","children","lang"],"mappings":";;;;;;;AACe,SAASA,WAAW,EAAEC,QAAQ,EAAiC;IAAI,qBAAO,8OAAC;QAAKC,MAAK;kBAAK,cAAA,8OAAC;sBAAMD;;;;;;;;;;;AAAyB"}},
+    {"offset": {"line": 29, "column": 0}, "map": {"version":3,"sources":["file:///workspaces/Suseongbusinfo/node_modules/next/src/server/route-modules/app-page/vendored/rsc/react-jsx-dev-runtime.ts"],"sourcesContent":["module.exports = (\n  require('../../module.compiled') as typeof import('../../module.compiled')\n).vendored['react-rsc']!.ReactJsxDevRuntime\n"],"names":["module","exports","require","vendored","ReactJsxDevRuntime"],"mappings":"AAAAA,OAAOC,OAAO,GACZC,QAAQ,4HACRC,QAAQ,CAAC,YAAY,CAAEC,kBAAkB","ignoreList":[0]}}]
+}

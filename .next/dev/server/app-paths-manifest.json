@@ -1,0 +1,5 @@
+{
+  "/api/predict/route": "app/api/predict/route.js",
+  "/api/route-info/route": "app/api/route-info/route.js",
+  "/page": "app/page.js"
+}
