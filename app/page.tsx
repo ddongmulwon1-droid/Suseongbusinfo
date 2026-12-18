@@ -425,7 +425,13 @@ useEffect(() => {
       window.kakao.maps.event.addListener(marker, 'click', () => {
         setSelectedStop(stop);
         setSelectedBus(stop.buses[0]);
-      });
+      window.kakao.maps.event.addListener(marker, 'click', () => {
+  setSelectedStop(stop);
+  setSelectedBus(stop.buses[0]);
+  setShowAllRoutes(false);
+  fetchBusData(stop, stop.buses[0]);
+});
+});
       mapLayersRef.current.push(marker);
     });
 
@@ -471,15 +477,21 @@ useEffect(() => {
     stop.name.toLowerCase().includes(stopQuery.trim().toLowerCase())
   );
 
-  const stopAllBuses = sortBusNumbers(
-    Array.from(
-      new Set([
-        ...selectedStop.buses,
-        ...(lastFetchedKey === currentSelectionKey ? data?.allRoutesAtStop || [] : []),
-        ...(lastFetchedKey === currentSelectionKey ? data?.liveBusesAtStop || [] : []),
-      ])
-    )
-  );
+ const isCurrentStopFetched =
+  lastFetchedKey !== null && lastFetchedKey.startsWith(`${selectedStop.id}_`);
+
+const apiRoutesAtStop =
+  isCurrentStopFetched && data?.allRoutesAtStop && data.allRoutesAtStop.length > 0
+    ? data.allRoutesAtStop
+    : [];
+
+const stopAllBuses = sortBusNumbers(
+  apiRoutesAtStop.length > 0
+    ? Array.from(new Set([...apiRoutesAtStop, ...(data?.liveBusesAtStop || [])]))
+    : selectedStop.buses
+);
+
+
 
   const liveApproachSet = new Set(
     lastFetchedKey === currentSelectionKey ? data?.liveBusesAtStop || [] : []
@@ -588,12 +600,14 @@ useEffect(() => {
               return (
                 <button
                   key={stop.name}
-                  onClick={() => {
+                                    onClick={() => {
                     setSelectedStop(stop);
                     setSelectedBus(stop.buses[0]);
                     setShowAllRoutes(false);
                     setSidebarOpen(false);
+                    fetchBusData(stop, stop.buses[0]);
                   }}
+
                   className={`w-full text-left px-3 py-2 rounded-lg text-xs transition flex items-center justify-between ${
                     isSelected
                       ? 'bg-zinc-900 text-white font-semibold'
@@ -701,7 +715,7 @@ useEffect(() => {
                       setSelectedStop(stop);
                       setSelectedBus(stop.buses[0]);
                       setShowAllRoutes(false);
-                    }}
+                    fetchBusData(stop, stop.buses[0]);}}
                     className={`px-3 py-1.5 rounded-lg text-xs font-medium transition ${
                       isSelected
                         ? 'bg-zinc-900 text-white font-semibold'
