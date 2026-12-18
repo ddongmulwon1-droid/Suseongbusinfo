@@ -59,19 +59,22 @@ interface RouteScheduleInfo {
   endStop: string;
 }
 
-// 네이버 지도 기준 대구 시내버스 노선별 고유 배차간격 및 운행시간
+// 대구 시내버스 노선별 배차간격 및 운행시간
 const ROUTE_SCHEDULES: Record<string, RouteScheduleInfo> = {
   '급행3': { intervalMin: '9~12분', firstLastTime: '05:30 ~ 22:30', startStop: '칠곡경대병원역', endStop: '범물동' },
-  '순환2': { intervalMin: '10~13분', firstLastTime: '05:30 ~ 22:35', startStop: '반야월역', endStop: '반야월역(순환)' },
-  '순환2-1': { intervalMin: '10~13분', firstLastTime: '05:30 ~ 22:35', startStop: '반야월역', endStop: '반야월역(순환)' },
+  '급행5': { intervalMin: '12분(평일)', firstLastTime: '05:35 ~ 22:35', startStop: '대구대정문', endStop: '신흥버스' },
+  '순환2': { intervalMin: '10~13분', firstLastTime: '05:30 ~ 22:36', startStop: '성보교통앞', endStop: '성보교통건너(순환)' },
+  '순환2-1': { intervalMin: '10~13분', firstLastTime: '05:30 ~ 22:35', startStop: '성보교통앞', endStop: '성보교통건너(순환)' },
   '100': { intervalMin: '14~18분', firstLastTime: '05:30 ~ 22:30', startStop: '대구대', endStop: '안심역' },
   '100-1': { intervalMin: '16~20분', firstLastTime: '05:40 ~ 22:20', startStop: '하양·대구대', endStop: '범물동' },
   '101': { intervalMin: '13~16분', firstLastTime: '05:30 ~ 22:30', startStop: '동화사', endStop: '동화사(순환)' },
   '101-1': { intervalMin: '13~16분', firstLastTime: '05:30 ~ 22:30', startStop: '동화사', endStop: '동화사(순환)' },
   '204': { intervalMin: '12~15분', firstLastTime: '05:30 ~ 22:35', startStop: '대곡동공영차고지', endStop: '동호동공영차고지' },
+  '232': { intervalMin: '약 8분(평일)', firstLastTime: '05:30 ~ 22:01', startStop: '방천리공영차고지', endStop: '방천리공영차고지(순환)' },
+  '232-1': { intervalMin: '15분(평일)', firstLastTime: '05:30 ~ 22:01', startStop: '방천리공영차고지', endStop: '방천리공영차고지(순환)' },
   '234': { intervalMin: '13~16분', firstLastTime: '05:30 ~ 22:30', startStop: '대곡동공영차고지', endStop: '칠곡그린빌' },
   '304': { intervalMin: '13~16분', firstLastTime: '05:30 ~ 22:30', startStop: '대곡동공영차고지', endStop: '동호동공영차고지' },
-  '309': { intervalMin: '11~14분', firstLastTime: '05:30 ~ 22:35', startStop: '방천리공영차고지', endStop: '경산시청' },
+  '309': { intervalMin: '13분(평일)', firstLastTime: '05:30 ~ 22:21', startStop: '서대구역', endStop: '경산시청' },
   '323': { intervalMin: '12~15분', firstLastTime: '05:30 ~ 22:30', startStop: '노곡동', endStop: '노곡동(순환)' },
   '349': { intervalMin: '12~15분', firstLastTime: '05:30 ~ 22:30', startStop: '방천리공영차고지', endStop: '범물동' },
   '401': { intervalMin: '10~13분', firstLastTime: '05:30 ~ 22:40', startStop: '갓바위', endStop: '범물동' },
@@ -79,18 +82,20 @@ const ROUTE_SCHEDULES: Record<string, RouteScheduleInfo> = {
   '405': { intervalMin: '12~15분', firstLastTime: '05:30 ~ 22:35', startStop: '대곡동공영차고지', endStop: '용계동' },
   '410': { intervalMin: '14~17분', firstLastTime: '05:30 ~ 22:25', startStop: '앞산공원', endStop: '앞산공원(순환)' },
   '410-1': { intervalMin: '14~17분', firstLastTime: '05:30 ~ 22:25', startStop: '앞산공원', endStop: '앞산공원(순환)' },
-  '413': { intervalMin: '11~14분', firstLastTime: '05:30 ~ 22:35', startStop: '대곡동공영차고지', endStop: '이시아폴리스' },
+  '413': { intervalMin: '17분(평일)', firstLastTime: '05:30 ~ 22:23', startStop: '가창초등학교', endStop: '유통단지회차지' },
   '425': { intervalMin: '11~14분', firstLastTime: '05:30 ~ 22:40', startStop: '방천리공영차고지', endStop: '경산사동' },
   '449': { intervalMin: '14~18분', firstLastTime: '05:30 ~ 22:25', startStop: '대곡동공영차고지', endStop: '경산시청' },
+  '504': { intervalMin: '16분(평일)', firstLastTime: '05:30 ~ 22:27', startStop: '방천리공영차고지', endStop: '황금고가교네거리(두리봉터널)' },
   '509': { intervalMin: '11~14분', firstLastTime: '05:30 ~ 22:40', startStop: '방천리공영차고지', endStop: '경산대임지구' },
-  '518': { intervalMin: '10~13분', firstLastTime: '05:30 ~ 22:40', startStop: '성서공단', endStop: '안심역' },
+  '518': { intervalMin: '10~13분', firstLastTime: '05:30 ~ 22:30', startStop: '성서산업단지(신흥버스)', endStop: '안심역' },
   '564': { intervalMin: '13~16분', firstLastTime: '05:30 ~ 22:30', startStop: '서재리', endStop: '범물동' },
   '609': { intervalMin: '11~14분', firstLastTime: '05:30 ~ 22:35', startStop: '대곡동공영차고지', endStop: '경산하양' },
-  '649': { intervalMin: '11~14분', firstLastTime: '05:30 ~ 22:35', startStop: '대곡동공영차고지', endStop: '방촌역' },
+  '649': { intervalMin: '12분(평일)', firstLastTime: '05:30 ~ 22:30', startStop: '대곡공원', endStop: '금구동종점' },
   '651': { intervalMin: '13~16분', firstLastTime: '05:30 ~ 22:30', startStop: '대곡동공영차고지', endStop: '동호동공영차고지' },
   '724': { intervalMin: '10~13분', firstLastTime: '05:30 ~ 22:40', startStop: '칠곡경대병원역', endStop: '범물동' },
-  '805': { intervalMin: '12~15분', firstLastTime: '05:30 ~ 22:35', startStop: '칠곡그린빌', endStop: '동호동공영차고지' },
-  '814': { intervalMin: '10~13분', firstLastTime: '05:30 ~ 22:40', startStop: '동호동공영차고지', endStop: '범물동' },
+  '805': { intervalMin: '12분(평일)', firstLastTime: '05:30 ~ 22:30', startStop: '달서아트센터', endStop: '동호동공영차고지' },
+  '814': { intervalMin: '9분(평일)', firstLastTime: '05:30 ~ 22:40', startStop: '동호동공영차고지', endStop: '범물동' },
+  '8140': { intervalMin: '출근맞춤(평일 15회)', firstLastTime: '06:51 ~ 08:48', startStop: 'TBC(지산동)', endStop: '동대구역' },
   '840': { intervalMin: '11~14분', firstLastTime: '05:30 ~ 22:35', startStop: '동호동공영차고지', endStop: '경산영남대' },
   '849': { intervalMin: '15~19분', firstLastTime: '05:30 ~ 22:20', startStop: '동호동공영차고지', endStop: '동호동(순환)' },
   '849-1': { intervalMin: '15~19분', firstLastTime: '05:30 ~ 22:20', startStop: '동호동공영차고지', endStop: '동호동(순환)' },
@@ -102,17 +107,16 @@ const ROUTE_SCHEDULES: Record<string, RouteScheduleInfo> = {
   '수성1': { intervalMin: '14~17분', firstLastTime: '05:40 ~ 22:25', startStop: '범물동', endStop: '범어역·수성구청' },
   '수성1-1': { intervalMin: '14~17분', firstLastTime: '05:40 ~ 22:25', startStop: '범물동', endStop: '범어역·수성구청' },
   '수성2': { intervalMin: '15~18분', firstLastTime: '05:40 ~ 22:20', startStop: '범물동', endStop: '만촌동·효목동' },
-  '수성3': { intervalMin: '13~16분', firstLastTime: '05:40 ~ 22:25', startStop: '범물동', endStop: '신천역·동대구역' },
-  '수성3-1': { intervalMin: '13~16분', firstLastTime: '05:40 ~ 22:25', startStop: '범물동', endStop: '신천역·동대구역' },
   '수성4': { intervalMin: '16~20분', firstLastTime: '05:45 ~ 22:15', startStop: '고산역', endStop: '범어역·수성구청' },
   '가창2': { intervalMin: '18~23분', firstLastTime: '05:45 ~ 22:10', startStop: '가창냉천', endStop: '칠성시장' },
-  '동구1': { intervalMin: '14~17분', firstLastTime: '05:35 ~ 22:25', startStop: '동호동공영차고지', endStop: '범어네거리' },
-  '동구1-1': { intervalMin: '14~17분', firstLastTime: '05:35 ~ 22:25', startStop: '동호동공영차고지', endStop: '범어네거리' },
+  '동구1': { intervalMin: '약 9분(평일)', firstLastTime: '05:30 ~ 22:18', startStop: '조일고등학교(종점)', endStop: '조일고등학교(순환)' },
+  '동구1-1': { intervalMin: '약 9분(평일)', firstLastTime: '05:30 ~ 22:18', startStop: '조일고등학교(종점)', endStop: '조일고등학교(순환)' },
   '북구3': { intervalMin: '12~15분', firstLastTime: '05:30 ~ 22:30', startStop: '관음동공영차고지', endStop: '수성구청역' },
   '달서1': { intervalMin: '14~17분', firstLastTime: '05:35 ~ 22:25', startStop: '대곡동공영차고지', endStop: '범어역' },
   '달서4': { intervalMin: '15~18분', firstLastTime: '05:35 ~ 22:20', startStop: '대곡동공영차고지', endStop: '수성구청' },
   '달성2': { intervalMin: '16~20분', firstLastTime: '05:40 ~ 22:20', startStop: '화원유원지', endStop: '범어역' },
   '100(경산)': { intervalMin: '13~16분', firstLastTime: '05:30 ~ 22:30', startStop: '경산시청', endStop: '동대구역' },
+  '100-1(경산)': { intervalMin: '13~16분', firstLastTime: '05:30 ~ 22:30', startStop: '동대구역', endStop: '경산시청' },
   '399(경산)': { intervalMin: '14~18분', firstLastTime: '05:30 ~ 22:25', startStop: '경산용성', endStop: '서문시장' },
   '509(경산)': { intervalMin: '11~14분', firstLastTime: '05:30 ~ 22:35', startStop: '경산시청', endStop: '방천리공영차고지' },
   '840(경산)': { intervalMin: '11~14분', firstLastTime: '05:30 ~ 22:35', startStop: '경산영남대', endStop: '동호동공영차고지' },
@@ -137,50 +141,39 @@ function getRouteSchedule(routeNo: string): RouteScheduleInfo {
   };
 }
 
+// 실제 대구 BIS 정류소 ID·경유 노선 기준 정리 (일부 맞은편 좌표는 인근 임시값 주석 표기)
 const SUSEONG_STOPS: StopItem[] = [
-  { id: '7011001800', name: '대구중앙중고등학교앞', lat: 35.8536, lon: 128.6412, zone: 'jungang', buses: ['413', '518', '649', '724', '805', '814', '수성1', '수성3'] },
-  { id: '7011001801', name: '대구중앙중고등학교건너', lat: 35.8539, lon: 128.6408, zone: 'jungang', buses: ['413', '518', '649', '724', '805', '814', '수성1-1', '수성3-1'] },
-  { id: '7011003100', name: '대구여자고등학교앞', lat: 35.8518, lon: 128.6402, zone: 'jungang', buses: ['413', '649', '814', '수성3'] },
-  { id: '7011003101', name: '대구여자고등학교건너', lat: 35.8521, lon: 128.6398, zone: 'jungang', buses: ['413', '649', '814', '수성3-1'] },
-  { id: '7011003300', name: '범어4동행정복지센터앞', lat: 35.8548, lon: 128.6425, zone: 'jungang', buses: ['403', '413', '649', '814', '수성1', '수성3'] },
-  { id: '7011003301', name: '범어4동행정복지센터건너', lat: 35.8551, lon: 128.6421, zone: 'jungang', buses: ['403', '413', '649', '814', '수성1-1', '수성3-1'] },
-  { id: '7011002900', name: '범어공원앞', lat: 35.8562, lon: 128.6388, zone: 'jungang', buses: ['수성3', '수성3-1'] },
-  { id: '7061000800', name: '범어역(1번출구)', lat: 35.8588, lon: 128.6305, zone: 'beomeo', buses: ['급행3', '100', '100-1', '309', '349', '401', '413', '509', '609', '649', '724', '814', '840', '909', '937', '939', '990', '991', '수성1', '수성4'] },
-  { id: '7011001201', name: '범어역(3번출구)', lat: 35.8582, lon: 128.6318, zone: 'beomeo', buses: ['급행3', '100', '100-1', '309', '349', '401', '509', '609', '724', '814', '840', '909', '937', '939', '990', '991', '수성1', '수성4'] },
-  { id: '7011001202', name: '범어역(4번출구)', lat: 35.8594, lon: 128.6292, zone: 'beomeo', buses: ['급행3', '순환2', '100', '100-1', '309', '349', '401', '509', '609', '724', '814', '840', '909', '937', '939', '990', '991', '수성1-1', '수성2'] },
-  { id: '7011001500', name: '그랜드호텔앞', lat: 35.8571, lon: 128.6304, zone: 'beomeo', buses: ['급행3', '204', '234', '304', '323', '401', '403', '410', '413', '425', '449', '814', '수성1'] },
-  { id: '7011001501', name: '그랜드호텔건너', lat: 35.8574, lon: 128.6310, zone: 'beomeo', buses: ['급행3', '204', '234', '304', '323', '401', '403', '410-1', '413', '425', '449', '814', '수성1-1'] },
-  { id: '7011003400', name: '수성구청앞', lat: 35.8583, lon: 128.6378, zone: 'beomeo', buses: ['100', '100-1', '309', '349', '509', '609', '724', '840', '909', '937', '939', '990', '991', '수성1', '수성3'] },
-  { id: '7011003401', name: '수성구청건너', lat: 35.8589, lon: 128.6375, zone: 'beomeo', buses: ['100', '100-1', '309', '349', '509', '609', '724', '840', '909', '937', '939', '990', '991', '수성1-1', '수성3-1'] },
-  { id: '7011000800', name: '벤처밸리네거리1', lat: 35.8648, lon: 128.6295, zone: 'beomeo', buses: ['급행3', '순환2-1', '101', '401', '413', '518', '651', '814', '937', '수성1'] },
-  { id: '7011000801', name: '벤처밸리네거리2', lat: 35.8644, lon: 128.6289, zone: 'beomeo', buses: ['급행3', '순환2', '101-1', '401', '413', '518', '651', '814', '937', '수성1-1'] },
-  { id: '7011000500', name: '청구네거리1', lat: 35.8672, lon: 128.6352, zone: 'beomeo', buses: ['413', '518', '649', '651', '805', '814', '동구1-1', '북구3'] },
-  { id: '7011000501', name: '청구네거리2', lat: 35.8668, lon: 128.6358, zone: 'beomeo', buses: ['413', '518', '649', '651', '805', '814', '동구1', '북구3'] },
-  { id: '7011001900', name: '범어쌍용예가앞', lat: 35.8632, lon: 128.6398, zone: 'beomeo', buses: ['413', '518', '649', '814', '동구1-1'] },
-  { id: '7011002500', name: '동도초등학교건너', lat: 35.8555, lon: 128.6368, zone: 'beomeo', buses: ['413', '649', '814', '수성3', '수성3-1'] },
-  { id: '7011003800', name: '수성구민운동장역(1번출구)', lat: 35.8528, lon: 128.6275, zone: 'beomeo', buses: ['급행3', '204', '234', '304', '323', '401', '403', '410', '425', '449', '수성1', '수성1-1'] },
+  { id: '7011001800', name: '대구중앙중고등학교앞', lat: 35.86787, lon: 128.61656, zone: 'jungang', buses: ['518', '724', '805', '동구1', '급행3', '급행5'] },
+  { id: '7011001700', name: '대구중앙중고등학교건너', lat: 35.86787, lon: 128.6162, zone: 'jungang', buses: ['518', '724', '805', '동구1-1', '급행3', '급행5'] }, // 좌표 인근 임시값
+  { id: '7061006100', name: '대구중앙중학교앞', lat: 35.86701, lon: 128.61488, zone: 'jungang', buses: ['가창2'] },
+  { id: '7061000800', name: '범어역(1번출구)', lat: 35.85923, lon: 128.6223, zone: 'beomeo', buses: ['309', '609', '649', '수성4', '990(경산)', '991(경산)'] }, // 좌표 인근 임시값
+  { id: '7061000700', name: '범어역(2번출구)', lat: 35.85923, lon: 128.62189, zone: 'beomeo', buses: ['309', '609', '649', '990(경산)', '991(경산)'] },
+  { id: '7061003600', name: '그랜드호텔앞', lat: 35.8572, lon: 128.6256, zone: 'beomeo', buses: ['급행3', '순환2', '232', '413', '509', '814', '동구1', '수성1-1', '100-1(경산)', '8140'] }, // 좌표 맞은편 기준 임시값
+  { id: '7061003700', name: '그랜드호텔건너', lat: 35.8572, lon: 128.6261, zone: 'beomeo', buses: ['급행3', '순환2-1', '232-1', '413', '509', '724', '814', '동구1-1', '수성1', '100(경산)', '8140'] },
+  { id: '7061000900', name: '수성구청앞', lat: 35.85865, lon: 128.62882, zone: 'beomeo', buses: ['232-1', '309', '413', '509', '609', '649', '724', '동구1-1', '수성1', '100(경산)', '990(경산)', '991(경산)'] },
+  { id: '7061001000', name: '수성구청건너', lat: 35.85894, lon: 128.63049, zone: 'beomeo', buses: ['232', '309', '413', '509', '609', '649', '724', '동구1', '수성1-1', '100-1(경산)', '990(경산)', '991(경산)'] },
+  { id: '7061003900', name: '범어쌍용예가앞', lat: 35.8548, lon: 128.6288, zone: 'beomeo', buses: ['234', '323', '413', '504', '동구1'] }, // 좌표·일부 노선은 API 응답으로 보정
+  { id: '7061040800', name: '수성구민운동장건너', lat: 35.85274, lon: 128.62498, zone: 'beomeo', buses: ['234', '504', '814', '수성1-1', '8140'] },
 ];
 
 const DEFAULT_CORRIDOR = [
-  { name: '청구네거리1', lat: 35.8672, lon: 128.6352 },
-  { name: '벤처밸리네거리1', lat: 35.8648, lon: 128.6295 },
-  { name: '범어역(1번출구)', lat: 35.8588, lon: 128.6305 },
-  { name: '수성구청앞', lat: 35.8583, lon: 128.6378 },
-  { name: '범어4동행정복지센터앞', lat: 35.8548, lon: 128.6425 },
-  { name: '대구중앙중고등학교앞', lat: 35.8536, lon: 128.6412 },
-  { name: '대구여자고등학교앞', lat: 35.8518, lon: 128.6402 },
+  { name: '대구중앙중고등학교앞', lat: 35.86787, lon: 128.61656 },
+  { name: '범어역(1번출구)', lat: 35.85923, lon: 128.6223 },
+  { name: '수성구청앞', lat: 35.85865, lon: 128.62882 },
+  { name: '그랜드호텔건너', lat: 35.8572, lon: 128.6261 },
+  { name: '수성구민운동장건너', lat: 35.85274, lon: 128.62498 },
 ];
 
 const ALL_SUSEONG_ROUTES = [
-  '급행3', '순환2', '순환2-1', '100', '100-1', '101', '101-1', '204', '234', '304', '309', '323', '349',
-  '401', '403', '405', '410', '410-1', '413', '425', '449', '509', '518',
-  '564', '609', '649', '651', '724', '805', '814', '849', '849-1', '909', '937', '939',
-  '수성1', '수성1-1', '수성2', '수성3', '수성3-1', '수성4', '가창2', '동구1', '동구1-1', '북구3',
+  '급행3', '급행5', '순환2', '순환2-1', '100', '100-1', '101', '101-1', '204', '232', '232-1', '234',
+  '304', '309', '323', '349', '401', '403', '405', '410', '410-1', '413', '425', '449', '504', '509',
+  '518', '564', '609', '649', '651', '724', '805', '814', '8140', '849', '849-1', '909', '937', '939',
+  '수성1', '수성1-1', '수성2', '수성4', '가창2', '동구1', '동구1-1', '북구3',
   '달서1', '달서4', '달성2',
-  '100(경산)', '399(경산)', '509(경산)', '840(경산)', '911(경산)', '990(경산)', '991(경산)', '0(청도)',
+  '100(경산)', '100-1(경산)', '399(경산)', '509(경산)', '840(경산)', '911(경산)', '990(경산)', '991(경산)', '0(청도)',
 ];
 
-const FAVORITES_STORAGE_KEY = 'suseong_bus_favorites_v1';
+const FAVORITES_STORAGE_KEY = 'suseong_bus_favorites_v2';
 
 function sortBusNumbers(list: string[]): string[] {
   return [...list].sort((a, b) => {
@@ -198,12 +191,167 @@ function sortBusNumbers(list: string[]): string[] {
   });
 }
 
+function renderLatex(latex: string, displayMode = false): string {
+  try {
+    return katex.renderToString(latex, {
+      displayMode,
+      throwOnError: false,
+      strict: false,
+    });
+  } catch {
+    return latex;
+  }
+}
+
+function formatProbabilityValue(val: unknown): string | null {
+  if (typeof val === 'number' && Number.isFinite(val)) {
+    const pct = val <= 1 && val >= 0 ? val * 100 : val;
+    return `${pct.toFixed(1)}%`;
+  }
+  if (typeof val === 'string' && val.trim().length > 0) {
+    return val;
+  }
+  return null;
+}
+
+function ProbabilityCard({
+  result,
+  estimatedMin,
+  isRealtimeConnected,
+}: {
+  result: ProbabilityOutput;
+  estimatedMin: number;
+  isRealtimeConnected: boolean;
+}) {
+  const r = result as unknown as Record<string, unknown>;
+
+  const mainProb =
+    formatProbabilityValue(r.catchProbability) ??
+    formatProbabilityValue(r.arrivalProbability) ??
+    formatProbabilityValue(r.probability) ??
+    formatProbabilityValue(r.totalProbability) ??
+    formatProbabilityValue(r.finalProbability) ??
+    formatProbabilityValue(r.prob);
+
+  const summary =
+    (typeof r.summary === 'string' && r.summary) ||
+    (typeof r.message === 'string' && r.message) ||
+    (typeof r.explanation === 'string' && r.explanation) ||
+    (typeof r.recommendation === 'string' && r.recommendation) ||
+    null;
+
+  const mainLatex =
+    (typeof r.latex === 'string' && r.latex) ||
+    (typeof r.formula === 'string' && r.formula) ||
+    null;
+
+  const rawSteps = Array.isArray(r.steps)
+    ? r.steps
+    : Array.isArray(r.derivations)
+      ? r.derivations
+      : [];
+
+  const fallbackEntries = Object.entries(r).filter(
+    ([key, value]) =>
+      !['steps', 'derivations', 'latex', 'formula', 'summary', 'message', 'explanation', 'recommendation'].includes(key) &&
+      (typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean')
+  );
+
+  return (
+    <section className="bg-white border border-zinc-200 rounded-xl p-4 md:p-5 space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <h2 className="text-sm font-bold text-zinc-900">도착 · 탑승 확률 분석</h2>
+          <span
+            className={`text-[11px] font-semibold px-2 py-0.5 rounded-full border ${
+              isRealtimeConnected
+                ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                : 'bg-zinc-100 text-zinc-600 border-zinc-200'
+            }`}
+          >
+            {isRealtimeConnected ? '실시간 BIS 연동' : '배차 기반 추정'}
+          </span>
+        </div>
+        <span className="text-xs text-zinc-500">예상 소요: 약 {estimatedMin}분</span>
+      </div>
+
+      {mainProb && (
+        <div className="bg-zinc-50 border border-zinc-200 rounded-lg px-4 py-3 flex items-baseline justify-between gap-3">
+          <span className="text-xs font-medium text-zinc-600">예측 확률</span>
+          <span className="text-2xl font-bold text-zinc-900 tracking-tight">{mainProb}</span>
+        </div>
+      )}
+
+      {summary && <p className="text-xs md:text-sm text-zinc-700 leading-relaxed">{summary}</p>}
+
+      {mainLatex && (
+        <div
+          className="bg-zinc-50 border border-zinc-200 rounded-lg px-4 py-3 overflow-x-auto text-center text-sm"
+          dangerouslySetInnerHTML={{ __html: renderLatex(mainLatex, true) }}
+        />
+      )}
+
+      {rawSteps.length > 0 && (
+        <div className="space-y-2">
+          <h3 className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">단계별 계산 과정</h3>
+          <div className="space-y-2">
+            {rawSteps.map((step, idx) => {
+              if (typeof step === 'string') {
+                return (
+                  <div key={idx} className="text-xs text-zinc-700 bg-zinc-50 border border-zinc-200 rounded-lg p-3">
+                    {step}
+                  </div>
+                );
+              }
+              if (step && typeof step === 'object') {
+                const s = step as Record<string, unknown>;
+                const title = typeof s.title === 'string' ? s.title : typeof s.label === 'string' ? s.label : `${idx + 1}단계`;
+                const desc = typeof s.description === 'string' ? s.description : typeof s.detail === 'string' ? s.detail : typeof s.text === 'string' ? s.text : null;
+                const latex = typeof s.latex === 'string' ? s.latex : typeof s.formula === 'string' ? s.formula : null;
+                const val = formatProbabilityValue(s.value ?? s.result);
+                return (
+                  <div key={idx} className="bg-zinc-50 border border-zinc-200 rounded-lg p-3 space-y-1.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-semibold text-zinc-900">{title}</span>
+                      {val && <span className="text-xs font-bold text-zinc-800">{val}</span>}
+                    </div>
+                    {desc && <p className="text-xs text-zinc-600">{desc}</p>}
+                    {latex && (
+                      <div
+                        className="overflow-x-auto pt-1 text-xs"
+                        dangerouslySetInnerHTML={{ __html: renderLatex(latex, false) }}
+                      />
+                    )}
+                  </div>
+                );
+              }
+              return null;
+            })}
+          </div>
+        </div>
+      )}
+
+      {!mainProb && rawSteps.length === 0 && fallbackEntries.length > 0 && (
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          {fallbackEntries.map(([key, value]) => (
+            <div key={key} className="bg-zinc-50 border border-zinc-200 rounded-lg px-3 py-2 flex items-center justify-between text-xs gap-2">
+              <span className="text-zinc-500 truncate">{key}</span>
+              <span className="font-semibold text-zinc-900 shrink-0">{String(value)}</span>
+            </div>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+
 export default function SuseongBusPage() {
   const mapContainerRef = useRef<HTMLDivElement>(null);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const mapInstanceRef = useRef<any>(null);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const mapLayersRef = useRef<any[]>([]);
+  const didInitialFetchRef = useRef(false);
 
   const [mapLoaded, setMapLoaded] = useState(false);
   const [selectedStop, setSelectedStop] = useState<StopItem>(SUSEONG_STOPS[0]);
@@ -217,6 +365,7 @@ export default function SuseongBusPage() {
   const [routeDetail, setRouteDetail] = useState<RouteDetail | null>(null);
   const [showRoutePanel, setShowRoutePanel] = useState(true);
   const [lastFetchedKey, setLastFetchedKey] = useState<string | null>(null);
+  const [stopRouteCache, setStopRouteCache] = useState<Record<string, string[]>>({});
 
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -235,8 +384,8 @@ export default function SuseongBusPage() {
         setFavorites(JSON.parse(raw));
       } else {
         const defaults: FavoriteItem[] = [
-          { key: '7011001800_413', stopId: '7011001800', stopName: '대구중앙중고등학교앞', busNo: '413' },
-          { key: '7061000800_급행3', stopId: '7061000800', stopName: '범어역(1번출구)', busNo: '급행3' },
+          { key: '7011001800_518', stopId: '7011001800', stopName: '대구중앙중고등학교앞', busNo: '518' },
+          { key: '7061000800_309', stopId: '7061000800', stopName: '범어역(1번출구)', busNo: '309' },
         ];
         setFavorites(defaults);
         localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify(defaults));
@@ -245,11 +394,13 @@ export default function SuseongBusPage() {
       // ignore
     }
   }, []);
-useEffect(() => {
-  if (typeof window !== 'undefined' && window.kakao && window.kakao.maps) {
-    setMapLoaded(true);
-  }
-}, []);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.kakao && window.kakao.maps) {
+      setMapLoaded(true);
+    }
+  }, []);
+
   const fetchBusData = useCallback(async (targetStop: StopItem, targetBus: string) => {
     setLoading(true);
     setErrorMsg(null);
@@ -271,9 +422,21 @@ useEffect(() => {
       const predJson = await predRes.json();
       const schedule = getRouteSchedule(targetBus);
 
+      if (Array.isArray(predJson.allRoutesAtStop) && predJson.allRoutesAtStop.length > 0) {
+        const mergedRoutes = sortBusNumbers(
+          Array.from(
+            new Set([
+              ...predJson.allRoutesAtStop,
+              ...(Array.isArray(predJson.liveBusesAtStop) ? predJson.liveBusesAtStop : []),
+            ])
+          )
+        );
+        setStopRouteCache((prev) => ({ ...prev, [targetStop.id]: mergedRoutes }));
+      }
+
       const stopCoords = [...DEFAULT_CORRIDOR];
       if (!stopCoords.some((s) => s.name === targetStop.name)) {
-        stopCoords.splice(3, 0, {
+        stopCoords.splice(2, 0, {
           name: targetStop.name,
           lat: targetStop.lat,
           lon: targetStop.lon,
@@ -329,6 +492,13 @@ useEffect(() => {
     }
   }, []);
 
+  // 첫 화면 진입 시 자동 조회
+  useEffect(() => {
+    if (didInitialFetchRef.current) return;
+    didInitialFetchRef.current = true;
+    fetchBusData(SUSEONG_STOPS[0], SUSEONG_STOPS[0].buses[0]);
+  }, [fetchBusData]);
+
   const currentSelectionKey = `${selectedStop.id}_${selectedBus}`;
   const isCurrentFavorite = favorites.some((f) => f.key === currentSelectionKey);
   const isStaleSelection = lastFetchedKey !== null && lastFetchedKey !== currentSelectionKey;
@@ -373,10 +543,21 @@ useEffect(() => {
     if (foundStop) {
       setSelectedStop(foundStop);
       setSelectedBus(fav.busNo);
+      setShowAllRoutes(false);
       setShowRoutePanel(true);
       setSidebarOpen(false);
       fetchBusData(foundStop, fav.busNo);
     }
+  }
+
+  function selectStop(stop: StopItem) {
+    const cached = stopRouteCache[stop.id];
+    const nextBus = cached && cached.length > 0 ? cached[0] : stop.buses[0];
+    setSelectedStop(stop);
+    setSelectedBus(nextBus);
+    setShowAllRoutes(false);
+    setSidebarOpen(false);
+    fetchBusData(stop, nextBus);
   }
 
   useEffect(() => {
@@ -423,15 +604,13 @@ useEffect(() => {
         title: stop.name,
       });
       window.kakao.maps.event.addListener(marker, 'click', () => {
+        const cached = stopRouteCache[stop.id];
+        const nextBus = cached && cached.length > 0 ? cached[0] : stop.buses[0];
         setSelectedStop(stop);
-        setSelectedBus(stop.buses[0]);
-      window.kakao.maps.event.addListener(marker, 'click', () => {
-  setSelectedStop(stop);
-  setSelectedBus(stop.buses[0]);
-  setShowAllRoutes(false);
-  fetchBusData(stop, stop.buses[0]);
-});
-});
+        setSelectedBus(nextBus);
+        setShowAllRoutes(false);
+        fetchBusData(stop, nextBus);
+      });
       mapLayersRef.current.push(marker);
     });
 
@@ -471,30 +650,36 @@ useEffect(() => {
         mapLayersRef.current.push(overlay);
       });
     }
-  }, [mapLoaded, selectedStop, routeDetail, lastFetchedKey, currentSelectionKey]);
+  }, [mapLoaded, selectedStop, routeDetail, lastFetchedKey, currentSelectionKey, fetchBusData, stopRouteCache]);
 
   const filteredStops = SUSEONG_STOPS.filter((stop) =>
     stop.name.toLowerCase().includes(stopQuery.trim().toLowerCase())
   );
 
- const isCurrentStopFetched =
-  lastFetchedKey !== null && lastFetchedKey.startsWith(`${selectedStop.id}_`);
+  const isCurrentStopFetched =
+    lastFetchedKey !== null && lastFetchedKey.startsWith(`${selectedStop.id}_`);
 
-const apiRoutesAtStop =
-  isCurrentStopFetched && data?.allRoutesAtStop && data.allRoutesAtStop.length > 0
-    ? data.allRoutesAtStop
-    : [];
+  const cachedRoutesAtSelected = stopRouteCache[selectedStop.id];
+  const apiRoutesAtStop =
+    cachedRoutesAtSelected && cachedRoutesAtSelected.length > 0
+      ? cachedRoutesAtSelected
+      : isCurrentStopFetched && data?.allRoutesAtStop && data.allRoutesAtStop.length > 0
+        ? data.allRoutesAtStop
+        : [];
 
-const stopAllBuses = sortBusNumbers(
-  apiRoutesAtStop.length > 0
-    ? Array.from(new Set([...apiRoutesAtStop, ...(data?.liveBusesAtStop || [])]))
-    : selectedStop.buses
-);
-
-
+  const stopAllBuses = sortBusNumbers(
+    apiRoutesAtStop.length > 0
+      ? Array.from(
+          new Set([
+            ...apiRoutesAtStop,
+            ...(isCurrentStopFetched ? data?.liveBusesAtStop || [] : []),
+          ])
+        )
+      : selectedStop.buses
+  );
 
   const liveApproachSet = new Set(
-    lastFetchedKey === currentSelectionKey ? data?.liveBusesAtStop || [] : []
+    isCurrentStopFetched ? data?.liveBusesAtStop || [] : []
   );
 
   const baseBusList = showAllRoutes ? ALL_SUSEONG_ROUTES : stopAllBuses;
@@ -597,17 +782,13 @@ const stopAllBuses = sortBusNumbers(
           <div className="space-y-1">
             {jungangStops.map((stop) => {
               const isSelected = selectedStop.name === stop.name;
+              const routeCount = isSelected
+                ? stopAllBuses.length
+                : stopRouteCache[stop.id]?.length ?? stop.buses.length;
               return (
                 <button
-                  key={stop.name}
-                                    onClick={() => {
-                    setSelectedStop(stop);
-                    setSelectedBus(stop.buses[0]);
-                    setShowAllRoutes(false);
-                    setSidebarOpen(false);
-                    fetchBusData(stop, stop.buses[0]);
-                  }}
-
+                  key={stop.id}
+                  onClick={() => selectStop(stop)}
                   className={`w-full text-left px-3 py-2 rounded-lg text-xs transition flex items-center justify-between ${
                     isSelected
                       ? 'bg-zinc-900 text-white font-semibold'
@@ -616,7 +797,7 @@ const stopAllBuses = sortBusNumbers(
                 >
                   <span className="truncate">{stop.name}</span>
                   <span className={`text-[11px] shrink-0 ml-1 ${isSelected ? 'text-zinc-300' : 'text-zinc-400'}`}>
-                    {stop.buses.length}개
+                    {routeCount}개
                   </span>
                 </button>
               );
@@ -635,7 +816,7 @@ const stopAllBuses = sortBusNumbers(
               </h1>
               <p className="text-xs md:text-sm text-zinc-500 mt-0.5">
                 {routeDetail?.updatedAt && !isStaleSelection
-                  ? `마지막 갱신: ${routeDetail.updatedAt} (버스 노선 변경 시 자동 갱신)`
+                  ? `마지막 갱신: ${routeDetail.updatedAt} (정류장·노선 변경 시 자동 갱신)`
                   : '버스 노선 번호를 선택하거나 [갱신] 버튼을 눌러 조회하세요'}
               </p>
             </div>
@@ -710,16 +891,12 @@ const stopAllBuses = sortBusNumbers(
                 const isSelected = selectedStop.name === stop.name;
                 return (
                   <button
-                    key={stop.name}
-                    onClick={() => {
-                      setSelectedStop(stop);
-                      setSelectedBus(stop.buses[0]);
-                      setShowAllRoutes(false);
-                    fetchBusData(stop, stop.buses[0]);}}
+                    key={stop.id}
+                    onClick={() => selectStop(stop)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-medium transition ${
                       isSelected
                         ? 'bg-zinc-900 text-white font-semibold'
-                        : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200/70'
+                        : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200'
                     }`}
                   >
                     {stop.name}
@@ -730,19 +907,20 @@ const stopAllBuses = sortBusNumbers(
 
             <div className="pt-4 border-t border-zinc-200 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="flex items-center gap-2">
                   <span className="text-xs font-semibold text-zinc-800">
                     {showAllRoutes
-                      ? `수성구 전체 노선 (${ALL_SUSEONG_ROUTES.length}개)`
-                      : `${selectedStop.name} 경유 노선 (${stopAllBuses.length}개)`}
+                      ? `전체 노선 (${displayedBuses.length}개)`
+                      : `${selectedStop.name} 정류 노선 (${stopAllBuses.length}개)`}
                   </span>
                   <button
                     onClick={() => setShowAllRoutes(!showAllRoutes)}
-                    className="px-2.5 py-1 rounded-md bg-zinc-100 hover:bg-zinc-200 text-xs text-zinc-600 font-medium"
+                    className="text-[11px] px-2 py-0.5 rounded-md bg-zinc-100 hover:bg-zinc-200 text-zinc-600 font-medium"
                   >
-                    {showAllRoutes ? '정류장 노선만' : '전체 노선 보기'}
+                    {showAllRoutes ? '이 정류장만 보기' : '전체 노선 보기'}
                   </button>
                 </div>
+
                 <input
                   type="text"
                   value={searchQuery}
@@ -752,7 +930,7 @@ const stopAllBuses = sortBusNumbers(
                 />
               </div>
 
-              <div className="flex flex-wrap gap-1.5 max-h-40 overflow-y-auto">
+              <div className="flex flex-wrap gap-1.5">
                 {displayedBuses.map((bus) => {
                   const isSelected = selectedBus === bus;
                   const isApproaching = liveApproachSet.has(bus);
@@ -761,24 +939,18 @@ const stopAllBuses = sortBusNumbers(
                       key={bus}
                       onClick={() => {
                         setSelectedBus(bus);
-                        setShowRoutePanel(true);
                         fetchBusData(selectedStop, bus);
                       }}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-medium transition flex items-center gap-1.5 ${
+                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 ${
                         isSelected
-                          ? 'bg-zinc-900 text-white font-semibold'
-                          : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200/70'
+                          ? 'bg-zinc-900 text-white'
+                          : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200'
                       }`}
                     >
-                      {isApproaching && (
-                        <span
-                          title="접근 중인 차량 있음"
-                          className={`w-1.5 h-1.5 rounded-full ${
-                            isSelected ? 'bg-white' : 'bg-[#0071E3]'
-                          }`}
-                        />
-                      )}
                       <span>{bus}번</span>
+                      {isApproaching && (
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" title="실시간 접근 중" />
+                      )}
                     </button>
                   );
                 })}
@@ -786,237 +958,86 @@ const stopAllBuses = sortBusNumbers(
             </div>
           </section>
 
-          {loading ? (
-            <div className="p-8 text-center text-sm text-zinc-500 bg-white border border-zinc-200 rounded-xl">
-              {selectedStop.name} · {selectedBus}번 버스 위치와 도착 확률을 불러오는 중입니다...
+          {/* 현재 선택 요약 & 조회 버튼 */}
+          <section className="bg-white border border-zinc-200 rounded-xl p-4 md:p-5 text-center space-y-2.5">
+            <div className="text-sm font-semibold text-zinc-900">
+              현재 선택: {selectedStop.name} · {selectedBus}번
             </div>
-          ) : !data || !routeDetail ? (
-            <div className="p-8 bg-white border border-zinc-200 rounded-xl text-center space-y-3">
-              <p className="text-sm text-zinc-700">
-                현재 선택: <strong>{selectedStop.name}</strong> · <strong>{selectedBus}번</strong>
-              </p>
-              <p className="text-xs text-zinc-500">
-                배차간격: {currentSchedule.intervalMin} · 운행시간: {currentSchedule.firstLastTime}
-              </p>
+            <div className="text-xs text-zinc-500">
+              배차간격: {currentSchedule.intervalMin} · 운행시간: {currentSchedule.firstLastTime}
+            </div>
+            <div className="text-[11px] text-zinc-400">
+              {currentSchedule.startStop} ↔ {currentSchedule.endStop}
+            </div>
+            <div className="pt-1">
               <button
                 onClick={() => fetchBusData(selectedStop, selectedBus)}
-                className="px-4 py-2 rounded-lg text-xs font-semibold bg-zinc-900 hover:bg-zinc-800 text-white transition"
+                disabled={loading}
+                className="px-5 py-2.5 rounded-lg text-xs font-semibold bg-zinc-900 hover:bg-zinc-800 disabled:opacity-50 text-white transition"
               >
-                버스 위치 · 도착 확률 조회
+                {loading ? '조회 중...' : '버스 위치 · 도착 확률 조회'}
               </button>
             </div>
-          ) : (
-            <section className="space-y-4">
-              {isStaleSelection && (
-                <div className="bg-white border border-zinc-900 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-2">
-                  <p className="text-xs text-zinc-700">
-                    정류장이 <strong>{selectedStop.name}</strong>으로 변경되었습니다. 아래에서 버스 번호를 누르거나 갱신 버튼을 눌러 조회하세요.
-                  </p>
-                  <button
-                    onClick={() => fetchBusData(selectedStop, selectedBus)}
-                    className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-900 hover:bg-zinc-800 text-white transition"
-                  >
-                    지금 갱신
-                  </button>
-                </div>
-              )}
+          </section>
 
-              {/* 핵심 수치 카드 3개 */}
-              <div className="grid grid-cols-3 gap-3">
-                <div className="bg-white border border-zinc-200 rounded-xl p-4 text-center">
-                  <div className="text-xs text-zinc-500">예상 도착 · 도로상태</div>
-                  <div className="text-lg md:text-2xl font-bold text-zinc-900 mt-1">
-                    약 {data.estimatedMin}분 후
-                  </div>
-                  <div className="text-xs text-zinc-500 mt-1">
-                    도로: {data.result.trafficLabel}
-                  </div>
-                </div>
+          {/* 도착 확률 결과 */}
+          {data && lastFetchedKey === currentSelectionKey && (
+            <ProbabilityCard
+              result={data.result}
+              estimatedMin={data.estimatedMin}
+              isRealtimeConnected={data.isRealtimeConnected}
+            />
+          )}
 
-                <div className="bg-white border border-zinc-900 rounded-xl p-4 text-center">
-                  <div className="text-xs text-zinc-500">제시간 내 도착 확률</div>
-                  <div className="text-2xl md:text-3xl font-bold text-[#0071E3] mt-1">
-                    {data.result.onTimePercent}%
-                  </div>
-                  <div className="text-xs text-zinc-500 mt-1">
-                    두 사건의 곱 (p × q)
-                  </div>
-                </div>
-
-                <div className="bg-white border border-zinc-200 rounded-xl p-4 text-center">
-                  <div className="text-xs text-zinc-500">버스가 늦을 확률 (1 - p)</div>
-                  <div className="text-lg md:text-2xl font-bold text-zinc-900 mt-1">
-                    {data.result.delayPercent}%
-                  </div>
-                  <div className="text-xs text-zinc-500 mt-1">
-                    +3분 내 탑승: {data.result.withinExtraPercent}%
-                  </div>
-                </div>
+          {/* 노선 정보 패널 */}
+          {routeDetail && lastFetchedKey === currentSelectionKey && (
+            <section className="bg-white border border-zinc-200 rounded-xl p-4 md:p-5 space-y-3">
+              <div className="flex items-center justify-between">
+                <h2 className="text-sm font-bold text-zinc-900">
+                  {routeDetail.routeNo}번 노선 정보
+                </h2>
+                <button
+                  onClick={() => setShowRoutePanel(!showRoutePanel)}
+                  className="text-xs text-zinc-500 hover:text-zinc-900"
+                >
+                  {showRoutePanel ? '접기' : '펼치기'}
+                </button>
               </div>
-
-              {/* 선택한 버스 노선도 및 버스 위치 */}
-              <div className="bg-white border border-zinc-200 rounded-xl p-4 md:p-5 space-y-3">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="px-2.5 py-0.5 rounded-md bg-zinc-900 text-white text-xs font-semibold">
-                        {routeDetail.routeNo}번 노선 정보
-                      </span>
-                      <span className="text-sm font-semibold text-zinc-900">
+              {showRoutePanel && (
+                <div className="space-y-3 text-xs text-zinc-700">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 bg-zinc-50 border border-zinc-200 rounded-lg p-3">
+                    <div>
+                      <span className="text-zinc-500">기점 · 종점: </span>
+                      <span className="font-semibold text-zinc-900">
                         {routeDetail.startStop} ↔ {routeDetail.endStop}
                       </span>
                     </div>
-                    <p className="text-xs text-zinc-600 mt-1">
-                      배차간격: <strong>{routeDetail.intervalMin}</strong> · 운행시간: <strong>{routeDetail.firstLastTime}</strong> (네이버 지도 기준)
-                    </p>
-                  </div>
-
-                  <button
-                    onClick={() => setShowRoutePanel(!showRoutePanel)}
-                    className="px-3 py-1.5 rounded-lg bg-zinc-100 text-xs text-zinc-700 hover:bg-zinc-200"
-                  >
-                    {showRoutePanel ? '접기' : '펼치기'}
-                  </button>
-                </div>
-
-                {routeDetail.liveBuses.length > 0 ? (
-                  <div className="bg-zinc-50 border border-zinc-200 rounded-lg px-3 py-2 text-xs text-zinc-700 flex flex-wrap items-center gap-2">
-                    <span className="font-semibold text-zinc-900">조회 시점 버스 위치:</span>
-                    {routeDetail.liveBuses.map((b) => (
-                      <span
-                        key={b.id}
-                        className="px-2 py-0.5 rounded bg-white border border-zinc-200 text-zinc-800 font-medium"
-                      >
-                        {b.currentStop} ({b.vhcNo}
-                        {b.stopsAway !== undefined ? ` · ${b.stopsAway}정거장 전` : ''})
+                    <div>
+                      <span className="text-zinc-500">배차 · 운행: </span>
+                      <span className="font-semibold text-zinc-900">
+                        {routeDetail.intervalMin} ({routeDetail.firstLastTime})
                       </span>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="bg-zinc-50 border border-zinc-200 rounded-lg px-3 py-2 text-xs text-zinc-500">
-                    조회 시점 기준 바로 앞 정류장에 접근 중인 차량이 없습니다.
-                  </div>
-                )}
-
-                {showRoutePanel && (
-                  <div className="pt-3 border-t border-zinc-200">
-                    <div className="relative pl-5 space-y-2 max-h-80 overflow-y-auto pr-2">
-                      <div className="absolute left-2 top-2 bottom-2 w-0.5 bg-zinc-200" />
-                      {routeDetail.stops.map((stopName, idx) => {
-                        const isHere = stopName === selectedStop.name;
-                        const matchedRegisteredStop = SUSEONG_STOPS.find((s) => s.name === stopName);
-                        const busesAtThisStop = routeDetail.liveBuses.filter(
-                          (b) => b.currentStop === stopName
-                        );
-
-                        return (
-                          <div
-                            key={`${stopName}_${idx}`}
-                            className={`relative flex items-center justify-between rounded-lg px-2.5 py-1.5 ${
-                              busesAtThisStop.length > 0 ? 'bg-zinc-100' : ''
-                            }`}
-                          >
-                            <div className="flex items-center gap-2.5">
-                              <span
-                                className={`w-2.5 h-2.5 rounded-full -ml-[24px] border-2 ${
-                                  busesAtThisStop.length > 0
-                                    ? 'bg-zinc-900 border-zinc-900 scale-125'
-                                    : isHere
-                                    ? 'bg-[#0071E3] border-[#0071E3] scale-125'
-                                    : 'bg-white border-zinc-400'
-                                }`}
-                              />
-                              {matchedRegisteredStop ? (
-                                <button
-                                  onClick={() => setSelectedStop(matchedRegisteredStop)}
-                                  className={`text-xs md:text-sm text-left hover:underline ${
-                                    isHere ? 'font-bold text-[#0071E3]' : 'text-zinc-800'
-                                  }`}
-                                >
-                                  {stopName}
-                                </button>
-                              ) : (
-                                <span className="text-xs md:text-sm text-zinc-600">{stopName}</span>
-                              )}
-                            </div>
-
-                            <div className="flex flex-wrap items-center gap-1.5">
-                              {busesAtThisStop.map((b) => (
-                                <span
-                                  key={b.id}
-                                  className="text-[11px] px-2 py-0.5 rounded bg-zinc-900 text-white font-semibold"
-                                >
-                                  🚌 {b.vhcNo}
-                                </span>
-                              ))}
-                              {idx === 0 && (
-                                <span className="text-[11px] px-1.5 py-0.5 rounded bg-zinc-100 text-zinc-500">
-                                  북측 구간
-                                </span>
-                              )}
-                              {idx === routeDetail.stops.length - 1 && (
-                                <span className="text-[11px] px-1.5 py-0.5 rounded bg-zinc-100 text-zinc-500">
-                                  남측 구간
-                                </span>
-                              )}
-                              {isHere && (
-                                <span className="text-[11px] px-2 py-0.5 rounded bg-zinc-200 text-zinc-900 font-semibold">
-                                  내 정류장
-                                </span>
-                              )}
-                            </div>
-                          </div>
-                        );
-                      })}
                     </div>
                   </div>
-                )}
-              </div>
-
-              {/* 중2 수학 확률 풀이 과정 */}
-              <div className="bg-white border border-zinc-200 rounded-xl p-4 md:p-5 space-y-3">
-                <div>
-                  <h2 className="text-sm md:text-base font-bold text-zinc-900">
-                    중학교 2학년 수학 확률 풀이 과정 ({routeDetail.routeNo}번)
-                  </h2>
-                  <p className="text-xs text-zinc-500 mt-0.5">
-                    각 확률 공식이 만들어진 과정(식 도출 과정)과 실제 대입 계산 결과입니다.
-                  </p>
+                  {liveBuses.length > 0 ? (
+                    <ul className="space-y-1.5">
+                      {liveBuses.map((bus) => (
+                        <li
+                          key={bus.id}
+                          className="flex items-center justify-between bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2 text-emerald-800"
+                        >
+                          <span className="font-semibold">{bus.routeNo}번 ({bus.vhcNo})</span>
+                          <span>{bus.currentStop} 부근 접근 중</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="text-zinc-500">
+                      현재 정류장 인근에 실시간 접근 중인 {routeDetail.routeNo}번 차량이 확인되지 않았습니다.
+                    </p>
+                  )}
                 </div>
-
-                <div className="grid md:grid-cols-2 gap-3">
-                  {data.result.steps.map((step, idx) => {
-                    const formulaHtml = katex.renderToString(step.formula, {
-                      throwOnError: false,
-                      displayMode: true,
-                    });
-                    const subHtml = katex.renderToString(step.substitution, {
-                      throwOnError: false,
-                      displayMode: true,
-                    });
-                    return (
-                      <div key={idx} className="bg-zinc-50 border border-zinc-200 rounded-lg p-3.5 space-y-2">
-                        <div>
-                          <div className="text-xs font-medium text-zinc-500">{step.concept}</div>
-                          <div className="text-sm font-bold text-zinc-900 mt-0.5">{step.title}</div>
-                        </div>
-
-                        <div className="bg-white border border-zinc-200 rounded-md p-2.5 text-xs text-zinc-700 leading-relaxed">
-                          <span className="font-semibold text-zinc-900">식 도출 과정: </span>
-                          {step.derivation}
-                        </div>
-
-                        <div className="py-1.5 px-2 bg-white border border-zinc-200 rounded text-xs md:text-sm text-zinc-900 overflow-x-auto space-y-1">
-                          <div dangerouslySetInnerHTML={{ __html: formulaHtml }} />
-                          <div className="text-[#0071E3]" dangerouslySetInnerHTML={{ __html: subHtml }} />
-                        </div>
-
-                        <p className="text-xs text-zinc-600">{step.resultText}</p>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
+              )}
             </section>
           )}
         </div>
